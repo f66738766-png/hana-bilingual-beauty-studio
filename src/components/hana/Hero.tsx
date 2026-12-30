@@ -10,7 +10,7 @@ export function Hero() {
   return (
     <section id="home" className="relative isolate overflow-hidden bg-burgundy-deep text-offwhite">
       <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-b from-espresso/80 via-espresso/10 to-espresso/85" />
-      <div className="container-hana grid min-h-svh items-center gap-12 pt-28 pb-16 lg:grid-cols-12 lg:gap-8 lg:pt-32 lg:pb-24">
+      <div className="container-hana grid min-h-[min(100svh,58rem)] items-center gap-12 pt-28 pb-16 lg:grid-cols-12 lg:gap-8 lg:pt-32 lg:pb-24">
         <div className="fade-in lg:col-span-7">
           <p className="eyebrow flex items-center gap-3 text-butter">
             <span aria-hidden className="h-px w-10 bg-current" />

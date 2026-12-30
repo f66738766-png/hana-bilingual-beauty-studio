@@ -49,58 +49,65 @@ export function Header() {
   }, [open]);
 
   return (
-    <header
-      className={cn(
-        "fixed inset-x-0 top-0 z-50 text-offwhite transition-[background-color,border-color] duration-500",
-        scrolled || open
-          ? "border-b border-champagne/20 bg-espresso/95 backdrop-blur-sm"
-          : "border-b border-transparent",
-      )}
-    >
-      <div className="container-hana flex h-18 items-center justify-between gap-4 lg:h-20">
-        <a href="#home" aria-label="HANA" className="shrink-0 text-offwhite">
-          <Logo />
-        </a>
-
-        <nav aria-label={t(ui.common.mainNav)} className="hidden xl:block">
-          <ul className="flex items-center gap-7">
-            {nav.map((item) => (
-              <li key={item.id}>
-                <a
-                  href={`#${item.id}`}
-                  className="eyebrow whitespace-nowrap text-offwhite/85 transition-colors duration-300 hover:text-butter"
-                >
-                  {t(item.label)}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        <div className="flex items-center gap-3">
-          <LangSwitch />
-          <a href="#appointment" className={btn("butter", "hidden min-h-10 px-5 py-2 sm:inline-flex")}>
-            {t(ui.common.appointment)}
+    <>
+      <header
+        className={cn(
+          "fixed inset-x-0 top-0 z-50 text-offwhite transition-[background-color,border-color] duration-500",
+          scrolled || open
+            ? "border-b border-champagne/20 bg-espresso/95 backdrop-blur-sm"
+            : "border-b border-transparent",
+        )}
+      >
+        <div className="container-hana flex h-18 items-center justify-between gap-4 lg:h-20">
+          <a href="#home" aria-label="HANA" className="shrink-0 text-offwhite">
+            <Logo />
           </a>
-          <button
-            type="button"
-            className="inline-flex size-10 cursor-pointer items-center justify-center border border-current/35 xl:hidden"
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            aria-label={t(open ? ui.common.closeMenu : ui.common.openMenu)}
-            onClick={() => setOpen((v) => !v)}
-          >
-            {open ? <X className="size-5" /> : <Menu className="size-5" />}
-          </button>
-        </div>
-      </div>
 
+          <nav aria-label={t(ui.common.mainNav)} className="hidden xl:block">
+            <ul className="flex items-center gap-7">
+              {nav.map((item) => (
+                <li key={item.id}>
+                  <a
+                    href={`#${item.id}`}
+                    className="eyebrow whitespace-nowrap text-offwhite/85 transition-colors duration-300 hover:text-butter"
+                  >
+                    {t(item.label)}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className="flex items-center gap-3">
+            <LangSwitch />
+            <a
+              href="#appointment"
+              className={btn("butter", "hidden min-h-10 px-5 py-2 sm:inline-flex")}
+            >
+              {t(ui.common.appointment)}
+            </a>
+            <button
+              type="button"
+              className="inline-flex size-10 cursor-pointer items-center justify-center border border-current/35 xl:hidden"
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              aria-label={t(open ? ui.common.closeMenu : ui.common.openMenu)}
+              onClick={() => setOpen((v) => !v)}
+            >
+              {open ? <X className="size-5" /> : <Menu className="size-5" />}
+            </button>
+          </div>
+        </div>
+      </header>
       {open ? (
         <div
           id="mobile-menu"
-          className="fade-in fixed inset-x-0 top-18 bottom-0 overflow-y-auto bg-espresso lg:top-20 xl:hidden"
+          className="fade-in fixed inset-x-0 top-18 bottom-0 z-40 text-offwhite overflow-y-auto bg-espresso lg:top-20 xl:hidden"
         >
-          <nav aria-label={t(ui.common.mainNav)} className="container-hana flex min-h-full flex-col py-8">
+          <nav
+            aria-label={t(ui.common.mainNav)}
+            className="container-hana flex min-h-full flex-col py-8"
+          >
             <ul className="flex flex-col">
               {nav.map((item, i) => (
                 <li key={item.id} className="border-b border-champagne/15">
@@ -117,13 +124,17 @@ export function Header() {
                 </li>
               ))}
             </ul>
-            <a href="#appointment" onClick={() => setOpen(false)} className={btn("butter", "mt-8 w-full")}>
+            <a
+              href="#appointment"
+              onClick={() => setOpen(false)}
+              className={btn("butter", "mt-8 w-full")}
+            >
               {t(ui.common.book)}
             </a>
           </nav>
         </div>
       ) : null}
-    </header>
+    </>
   );
 }
 

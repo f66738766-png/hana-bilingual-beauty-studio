@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- All site content lives in `src/config/` (`site.ts` content and contact placeholders, `translations.ts` interface labels, `images.ts` photos); components never hard-code copy or image URLs. Why: one place to replace demo content and keep Persian/English in step.
+- The site is frontend-only: no backend, database or sign-in; the appointment form hands off to WhatsApp via `src/lib/appointment.ts`. Why: stated requirement of the brief.
