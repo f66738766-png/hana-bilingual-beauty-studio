@@ -26,7 +26,10 @@ export function Footer() {
             <ul className="mt-5 grid grid-cols-2 gap-x-6 gap-y-3">
               {nav.map((item) => (
                 <li key={item.id}>
-                  <a href={`#${item.id}`} className="text-offwhite/85 transition-colors hover:text-butter">
+                  <a
+                    href={`#${item.id}`}
+                    className="text-offwhite/85 transition-colors hover:text-butter"
+                  >
                     {t(item.label)}
                   </a>
                 </li>
@@ -37,25 +40,39 @@ export function Footer() {
             <h2 className="eyebrow text-champagne">{t(ui.footer.reach)}</h2>
             <ul className="mt-5 space-y-3">
               <li>
-                <a href={contact.instagramUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 hover:text-butter">
+                <a
+                  href={contact.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-3 hover:text-butter"
+                >
                   <Instagram aria-hidden className="size-4" /> {t(ui.contact.instagram)}
                 </a>
               </li>
               <li>
-                <a href={whatsappLink} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 hover:text-butter">
+                <a
+                  href={whatsappLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-3 hover:text-butter"
+                >
                   <MessageCircle aria-hidden className="size-4" /> {t(ui.contact.whatsapp)}
                 </a>
               </li>
               <li>
-                <a href={contact.phoneHref} className="inline-flex items-center gap-3 hover:text-butter">
-                  <Phone aria-hidden className="size-4" /> <span dir="ltr">{t(contact.phoneDisplay)}</span>
+                <a
+                  href={contact.phoneHref}
+                  className="inline-flex items-center gap-3 hover:text-butter"
+                >
+                  <Phone aria-hidden className="size-4" />{" "}
+                  <span dir="ltr">{t(contact.phoneDisplay)}</span>
                 </a>
               </li>
             </ul>
             <LangSwitch className="mt-7" />
           </div>
         </div>
-        <p className="mt-14 border-t border-offwhite/15 pt-6 text-xs text-offwhite/55">
+        <p className="mt-11 border-t border-offwhite/15 pt-6 text-xs text-offwhite/55">
           © {n(2026)} {t(brand.fullName)} — {t(ui.footer.rights)}
         </p>
       </div>

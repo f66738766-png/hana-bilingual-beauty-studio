@@ -55,16 +55,16 @@ export function Header() {
           "fixed inset-x-0 top-0 z-50 text-offwhite transition-[background-color,border-color] duration-500",
           scrolled || open
             ? "border-b border-champagne/20 bg-espresso/95 backdrop-blur-sm"
-            : "border-b border-transparent",
+            : "border-b border-offwhite/15 bg-espresso/35 backdrop-blur-sm",
         )}
       >
-        <div className="container-hana flex h-18 items-center justify-between gap-4 lg:h-20">
+        <div className="container-hana flex h-16 items-center justify-between gap-4 lg:h-20">
           <a href="#home" aria-label="HANA" className="shrink-0 text-offwhite">
             <Logo />
           </a>
 
           <nav aria-label={t(ui.common.mainNav)} className="hidden xl:block">
-            <ul className="flex items-center gap-7">
+            <ul className="flex items-center gap-8">
               {nav.map((item) => (
                 <li key={item.id}>
                   <a
@@ -102,7 +102,7 @@ export function Header() {
       {open ? (
         <div
           id="mobile-menu"
-          className="fade-in fixed inset-x-0 top-18 bottom-0 z-40 text-offwhite overflow-y-auto bg-espresso lg:top-20 xl:hidden"
+          className="fade-in fixed inset-x-0 top-16 bottom-0 z-40 text-offwhite overflow-y-auto bg-espresso lg:top-20 xl:hidden"
         >
           <nav
             aria-label={t(ui.common.mainNav)}
@@ -114,7 +114,7 @@ export function Header() {
                   <a
                     href={`#${item.id}`}
                     onClick={() => setOpen(false)}
-                    className="flex items-baseline gap-5 py-4 transition-colors hover:text-butter"
+                    className="flex items-baseline gap-5 py-3.5 transition-colors hover:text-butter"
                   >
                     <span className="font-[Cormorant_Garamond] text-sm text-champagne" dir="ltr">
                       {String(i + 1).padStart(2, "0")}

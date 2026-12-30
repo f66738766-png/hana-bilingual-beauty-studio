@@ -14,7 +14,7 @@ const BTN_VARIANTS: Record<BtnVariant, string> = {
 /** Shared call-to-action styling for links and buttons. */
 export function btn(variant: BtnVariant, className?: string) {
   return cn(
-    "btn-text inline-flex min-h-12 cursor-pointer items-center justify-center gap-3 px-7 py-3 text-center transition-all duration-500 ease-(--ease-lux) hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current motion-reduce:transition-none motion-reduce:hover:translate-y-0",
+    "btn-text inline-flex min-h-11 cursor-pointer items-center justify-center gap-3 px-6 py-2.5 text-center transition-all duration-500 ease-(--ease-lux) hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current motion-reduce:transition-none motion-reduce:hover:translate-y-0",
     BTN_VARIANTS[variant],
     className,
   );
@@ -95,7 +95,7 @@ export function SectionHeading({
       {intro ? (
         <p
           className={cn(
-            "mt-5 text-base md:text-lg",
+            "mt-5 text-base",
             tone === "dark" ? "text-offwhite/75" : "text-muted-foreground",
           )}
         >
@@ -106,11 +106,27 @@ export function SectionHeading({
   );
 }
 
+/** Quiet divider: the monogram between two hairlines. */
+export function Ornament({ className }: { className?: string }) {
+  return (
+    <div aria-hidden className={cn("flex items-center justify-center gap-5", className)}>
+      <span className="h-px w-14 bg-current opacity-35 sm:w-24" />
+      <Monogram className="h-8 w-auto" />
+      <span className="h-px w-14 bg-current opacity-35 sm:w-24" />
+    </div>
+  );
+}
+
 /** HANA monogram: the letter H standing inside an arch. */
 export function Monogram({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 48 58" fill="none" aria-hidden className={className}>
-      <path d="M5 57V24a19 19 0 0 1 38 0v33" stroke="currentColor" strokeWidth="0.9" opacity="0.7" />
+      <path
+        d="M5 57V24a19 19 0 0 1 38 0v33"
+        stroke="currentColor"
+        strokeWidth="0.9"
+        opacity="0.7"
+      />
       <path d="M16.5 17v32M31.5 17v32" stroke="currentColor" strokeWidth="3.4" />
       <path d="M16.5 34.5c5-4 10-4 15 0" stroke="currentColor" strokeWidth="1.2" />
     </svg>
@@ -123,7 +139,11 @@ export function Logo({ className, sub }: { className?: string; sub?: string }) {
       <Monogram className="h-10 w-auto shrink-0" />
       <span className="flex flex-col gap-1.5">
         <span className="wordmark text-xl">Hana</span>
-        {sub ? <span className="text-[0.62rem] leading-none tracking-[0.3em] uppercase opacity-70">{sub}</span> : null}
+        {sub ? (
+          <span className="text-[0.62rem] leading-none tracking-[0.3em] uppercase opacity-70">
+            {sub}
+          </span>
+        ) : null}
       </span>
     </span>
   );

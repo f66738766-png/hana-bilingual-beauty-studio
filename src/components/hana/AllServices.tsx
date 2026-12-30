@@ -57,7 +57,13 @@ export function AllServices() {
                   )}
                 >
                   {t(c.title)}
-                  <span aria-hidden className={cn("hidden h-px bg-butter transition-all duration-500 lg:block", selected ? "w-10" : "w-0")} />
+                  <span
+                    aria-hidden
+                    className={cn(
+                      "hidden h-px bg-butter transition-all duration-500 lg:block",
+                      selected ? "w-10" : "w-0",
+                    )}
+                  />
                 </button>
               );
             })}
@@ -65,13 +71,24 @@ export function AllServices() {
         </div>
 
         <Reveal className="lg:col-span-7 lg:col-start-6">
-          <div id="services-panel" role="tabpanel" aria-labelledby={`tab-${category.id}`} key={category.id} className="fade-in">
+          <div
+            id="services-panel"
+            role="tabpanel"
+            aria-labelledby={`tab-${category.id}`}
+            key={category.id}
+            className="fade-in"
+          >
             <p className="script text-2xl text-butter md:text-3xl">{t(category.note)}</p>
             <ul className="mt-8 grid gap-x-10 sm:grid-cols-2">
               {category.items.map((item, i) => (
-                <li key={item.en} className="flex items-baseline gap-4 border-b border-offwhite/15 py-4">
-                  <span className="font-[Cormorant_Garamond] text-sm text-champagne">{n(String(i + 1).padStart(2, "0"))}</span>
-                  <span className="text-base md:text-lg">{t(item)}</span>
+                <li
+                  key={item.en}
+                  className="flex items-baseline gap-4 border-b border-offwhite/15 py-4"
+                >
+                  <span className="font-[Cormorant_Garamond] text-sm text-champagne">
+                    {n(String(i + 1).padStart(2, "0"))}
+                  </span>
+                  <span className="text-base">{t(item)}</span>
                 </li>
               ))}
             </ul>

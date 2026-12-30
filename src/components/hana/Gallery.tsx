@@ -54,11 +54,19 @@ export function Gallery() {
   }, [isOpen, close, step, dir]);
 
   return (
-    <section id="gallery" className="bg-ivory py-20 md:py-28 lg:py-36">
+    <section id="gallery" className="bg-ivory py-16 md:py-20 lg:py-28">
       <div className="container-hana">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-          <SectionHeading eyebrow={t(ui.gallery.eyebrow)} title={t(ui.gallery.title)} intro={t(ui.gallery.intro)} />
-          <div role="group" aria-label={t(ui.gallery.filters)} className="flex flex-wrap gap-2 lg:max-w-md lg:justify-end">
+          <SectionHeading
+            eyebrow={t(ui.gallery.eyebrow)}
+            title={t(ui.gallery.title)}
+            intro={t(ui.gallery.intro)}
+          />
+          <div
+            role="group"
+            aria-label={t(ui.gallery.filters)}
+            className="flex flex-wrap gap-2 lg:max-w-md lg:justify-end"
+          >
             {galleryCategories.map((c) => (
               <button
                 key={c.id}

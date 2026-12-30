@@ -9,14 +9,14 @@ import { Reveal, SectionHeading } from "./primitives";
 export function Team() {
   const { t } = useI18n();
   return (
-    <section id="team" className="paper bg-offwhite py-20 md:py-28 lg:py-36">
+    <section id="team" className="paper bg-offwhite py-16 md:py-20 lg:py-28">
       <div className="container-hana">
         <SectionHeading eyebrow={t(ui.team.eyebrow)} title={t(ui.team.title)} />
-        <div className="mt-14 grid grid-cols-2 gap-x-4 gap-y-12 sm:gap-x-6 lg:grid-cols-4">
+        <div className="mt-11 grid grid-cols-2 gap-x-4 gap-y-12 sm:gap-x-6 lg:grid-cols-4">
           {team.map((member, i) => {
             const image = images.team[member.key];
             return (
-              <Reveal key={member.key} delay={i * 90} className={cn(i % 2 === 1 && "lg:mt-14")}>
+              <Reveal key={member.key} delay={i * 90} className={cn(i % 2 === 1 && "lg:mt-11")}>
                 <article>
                   <div className="img-zoom overflow-hidden bg-ivory">
                     <img

@@ -25,10 +25,17 @@ import { cn } from "@/lib/utils";
 
 import { btn, Reveal, SectionHeading } from "./primitives";
 
-const EMPTY: AppointmentValues = { name: "", phone: "", service: "", specialist: "any", date: "", message: "" };
+const EMPTY: AppointmentValues = {
+  name: "",
+  phone: "",
+  service: "",
+  specialist: "any",
+  date: "",
+  message: "",
+};
 
 const FIELD =
-  "min-h-12 w-full border border-espresso/25 bg-offwhite px-4 py-3 text-base text-espresso transition-colors duration-300 placeholder:text-muted-foreground focus:border-burgundy focus:outline-hidden aria-invalid:border-destructive";
+  "min-h-11 w-full border border-espresso/25 bg-offwhite px-4 py-2.5 text-base text-espresso transition-colors duration-300 placeholder:text-muted-foreground focus:border-burgundy focus:outline-hidden aria-invalid:border-destructive";
 
 function Field({
   id,
@@ -110,35 +117,50 @@ export function AppointmentForm() {
   };
 
   return (
-    <section id="appointment" className="paper bg-offwhite py-20 md:py-28 lg:py-36">
-      <div className="container-hana grid gap-14 lg:grid-cols-12 lg:gap-8">
-        <div className="lg:col-span-5">
-          <SectionHeading eyebrow={t(ui.form.eyebrow)} title={t(ui.form.title)} intro={t(ui.form.intro)} />
+    <section id="appointment" className="bg-ivory py-16 md:py-20 lg:py-28">
+      <div className="container-hana grid lg:grid-cols-12">
+        <div className="bg-burgundy p-7 text-offwhite sm:p-10 lg:col-span-5 lg:p-12">
+          <SectionHeading
+            tone="dark"
+            eyebrow={t(ui.form.eyebrow)}
+            title={t(ui.form.title)}
+            intro={t(ui.form.intro)}
+          />
           <Reveal delay={100}>
-            <ol className="mt-10 border-t border-border">
+            <ol className="mt-9 border-t border-offwhite/20">
               {ui.form.steps.map((step, i) => (
-                <li key={step.en} className="flex items-baseline gap-4 border-b border-border py-4">
-                  <span className="font-[Cormorant_Garamond] text-lg text-burgundy" dir="ltr">
+                <li
+                  key={step.en}
+                  className="flex items-baseline gap-4 border-b border-offwhite/20 py-3.5"
+                >
+                  <span className="font-[Cormorant_Garamond] text-lg text-butter" dir="ltr">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   {t(step)}
                 </li>
               ))}
             </ol>
-            <p className="mt-6 border-s-2 border-champagne ps-4 text-sm text-muted-foreground">{t(ui.form.demoNumber)}</p>
+            <p className="mt-6 border-s-2 border-champagne ps-4 text-sm text-offwhite/65">
+              {t(ui.form.demoNumber)}
+            </p>
           </Reveal>
         </div>
 
-        <Reveal className="lg:col-span-6 lg:col-start-7">
+        <Reveal className="border border-t-0 border-espresso/10 bg-offwhite p-6 sm:p-10 lg:col-span-7 lg:border-s-0 lg:border-t lg:p-12">
           {sentUrl ? (
-            <div role="status" className="fade-in bg-ivory p-8 sm:p-12">
+            <div role="status" className="fade-in">
               <span className="flex size-12 items-center justify-center rounded-full bg-burgundy text-butter">
                 <Check aria-hidden className="size-6" />
               </span>
               <h3 className="display display-md mt-7">{t(ui.form.successTitle)}</h3>
               <p className="mt-4 text-muted-foreground">{t(ui.form.successBody)}</p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <a href={sentUrl} target="_blank" rel="noopener noreferrer" className={btn("burgundy")}>
+                <a
+                  href={sentUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={btn("burgundy")}
+                >
                   {t(ui.form.openAgain)}
                 </a>
                 <button
@@ -154,7 +176,7 @@ export function AppointmentForm() {
               </div>
             </div>
           ) : (
-            <form noValidate onSubmit={onSubmit} className="grid gap-6 bg-ivory p-6 sm:grid-cols-2 sm:p-10">
+            <form noValidate onSubmit={onSubmit} className="grid gap-5 sm:grid-cols-2">
               <Field id="ap-name" label={t(ui.form.name)} error={err("name")}>
                 <input
                   id="ap-name"
@@ -181,7 +203,11 @@ export function AppointmentForm() {
               </Field>
               <Field id="ap-service" label={t(ui.form.service)} error={err("service")}>
                 <Select dir={dir} value={values.service} onValueChange={(v) => set("service", v)}>
-                  <SelectTrigger id="ap-service" className={cn(FIELD, "h-auto rounded-none shadow-none")} {...aria("ap-service", "service")}>
+                  <SelectTrigger
+                    id="ap-service"
+                    className={cn(FIELD, "h-auto rounded-none shadow-none")}
+                    {...aria("ap-service", "service")}
+                  >
                     <SelectValue placeholder={t(ui.form.servicePlaceholder)} />
                   </SelectTrigger>
                   <SelectContent className="max-h-72 rounded-none">
@@ -199,8 +225,15 @@ export function AppointmentForm() {
                 </Select>
               </Field>
               <Field id="ap-specialist" label={t(ui.form.specialist)}>
-                <Select dir={dir} value={values.specialist} onValueChange={(v) => set("specialist", v)}>
-                  <SelectTrigger id="ap-specialist" className={cn(FIELD, "h-auto rounded-none shadow-none")}>
+                <Select
+                  dir={dir}
+                  value={values.specialist}
+                  onValueChange={(v) => set("specialist", v)}
+                >
+                  <SelectTrigger
+                    id="ap-specialist"
+                    className={cn(FIELD, "h-auto rounded-none shadow-none")}
+                  >
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent className="rounded-none">
@@ -213,7 +246,12 @@ export function AppointmentForm() {
                   </SelectContent>
                 </Select>
               </Field>
-              <Field id="ap-date" label={t(ui.form.date)} error={err("date")} className="sm:col-span-2">
+              <Field
+                id="ap-date"
+                label={t(ui.form.date)}
+                error={err("date")}
+                className="sm:col-span-2"
+              >
                 <input
                   id="ap-date"
                   type="date"

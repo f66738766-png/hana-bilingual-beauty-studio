@@ -179,6 +179,10 @@ export const ui = {
     next: { fa: "نظر بعدی", en: "Next review" },
     prev: { fa: "نظر قبلی", en: "Previous review" },
     goto: { fa: "نمایش نظر", en: "Show review" },
+    imageAlt: {
+      fa: "مشتری سالن که با لبخند به آینه قوسی نگاه می‌کند",
+      en: "A client smiling at her reflection in an arched salon mirror",
+    },
   },
   form: {
     eyebrow: { fa: "درخواست نوبت", en: "Appointment request" },
@@ -243,6 +247,10 @@ export const ui = {
     intro: {
       fa: "پاسخ پرسش‌هایی که بیشتر از ما می‌پرسند.",
       en: "Answers to what we are asked most.",
+    },
+    imageAlt: {
+      fa: "براش‌های آرایش، شیشه عطر و گل زرد روی سنگ تراورتن",
+      en: "Makeup brushes, a perfume bottle and a yellow flower on travertine",
     },
   },
   contact: {

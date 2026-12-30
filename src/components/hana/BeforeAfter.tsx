@@ -107,7 +107,7 @@ export function BeforeAfter() {
           title={t(ui.transform.title)}
           intro={t(ui.transform.intro)}
         />
-        <div className="mt-14 grid gap-10 md:grid-cols-3 md:gap-6">
+        <div className="mt-11 grid gap-10 md:grid-cols-3 md:gap-6">
           {items.map((item, i) => (
             <Reveal key={item.key} delay={i * 100}>
               <CompareSlider before={item.before} after={item.after} label={item.label} />

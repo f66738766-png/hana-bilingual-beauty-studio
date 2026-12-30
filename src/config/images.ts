@@ -22,11 +22,13 @@ import gSalon1 from "@/assets/g-salon-1.jpg.asset.json";
 import gSalon2 from "@/assets/g-salon-2.jpg.asset.json";
 import gSkin1 from "@/assets/g-skin-1.jpg.asset.json";
 import gSkin2 from "@/assets/g-skin-2.jpg.asset.json";
+import faqStill from "@/assets/faq-still.jpg.asset.json";
 import hero from "@/assets/hero.jpg.asset.json";
 import salon from "@/assets/salon.jpg.asset.json";
 import sigHair from "@/assets/sig-hair.jpg.asset.json";
 import sigMakeup from "@/assets/sig-makeup.jpg.asset.json";
 import sigNails from "@/assets/sig-nails.jpg.asset.json";
+import testimonial from "@/assets/testimonial.jpg.asset.json";
 import teamAva from "@/assets/team-ava.jpg.asset.json";
 import teamNika from "@/assets/team-nika.jpg.asset.json";
 import teamSara from "@/assets/team-sara.jpg.asset.json";
@@ -48,6 +50,8 @@ export const images = {
   about: img(about, P),
   bridal: img(bridal, W),
   salon: img(salon, { width: 1536, height: 1024 }),
+  testimonial: img(testimonial, { width: 1122, height: 1402 }),
+  faq: img(faqStill, { width: 1122, height: 1402 }),
   signature: {
     makeup: img(sigMakeup, P),
     hair: img(sigHair, P),
