@@ -16,7 +16,6 @@ export type L = Record<Lang, string>;
 export const brand = {
   name: { fa: "هانا", en: "HANA" } as L,
   fullName: { fa: "سالن زیبایی هانا", en: "HANA Beauty Studio" } as L,
-  tagline: { fa: "زیبایی، با امضای جسارت", en: "Beauty, Signed with Boldness." } as L,
   category: { fa: "سالن زیبایی لوکس بانوان", en: "Luxury Women's Beauty Salon" } as L,
   area: { fa: "الهیه، تهران، ایران", en: "Elahieh, Tehran, Iran" } as L,
 };

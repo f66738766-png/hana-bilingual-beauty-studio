@@ -29,7 +29,7 @@ export function FAQ() {
               height={images.faq.height}
               alt={t(ui.faq.imageAlt)}
               loading="lazy"
-              className="aspect-16/9 w-full object-cover lg:aspect-4/5"
+              className="aspect-16/9 w-full object-cover lg:aspect-square"
             />
           </Reveal>
         </div>

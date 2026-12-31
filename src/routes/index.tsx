@@ -21,7 +21,7 @@ import { LanguageProvider } from "@/lib/i18n";
 
 const TITLE = "HANA Beauty Studio | سالن زیبایی هانا — الهیه، تهران";
 const DESCRIPTION =
-  "سالن زیبایی لوکس بانوان هانا در الهیه تهران: میکاپ، رنگ مو و بالیاژ، ناخن، پوست و خدمات عروس. HANA — Beauty, Signed with Boldness.";
+  "سالن زیبایی لوکس بانوان هانا در الهیه تهران: میکاپ، رنگ مو و بالیاژ، ناخن، پوست و خدمات عروس.";
 
 // The home route ships no og:image, so hosting can supply the project's social preview.
 export const Route = createFileRoute("/")({

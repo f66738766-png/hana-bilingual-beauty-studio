@@ -88,7 +88,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:title", content: "HANA Beauty Studio | سالن زیبایی هانا" },
       {
         property: "og:description",
-        content: "Beauty, Signed with Boldness. — زیبایی، با امضای جسارت",
+        content: "سالن زیبایی لوکس بانوان هانا در الهیه تهران — HANA Beauty Studio, Elahieh, Tehran.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

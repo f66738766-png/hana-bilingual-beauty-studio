@@ -23,6 +23,7 @@ import gSalon2 from "@/assets/g-salon-2.jpg.asset.json";
 import gSkin1 from "@/assets/g-skin-1.jpg.asset.json";
 import gSkin2 from "@/assets/g-skin-2.jpg.asset.json";
 import faqStill from "@/assets/faq-still.jpg.asset.json";
+import headerBackdrop from "@/assets/header-backdrop.jpg.asset.json";
 import hero from "@/assets/hero.jpg.asset.json";
 import salon from "@/assets/salon.jpg.asset.json";
 import sigHair from "@/assets/sig-hair.jpg.asset.json";
@@ -46,6 +47,7 @@ const img = (asset: { url: string }, size: { width: number; height: number }): I
 });
 
 export const images = {
+  headerBackdrop: img(headerBackdrop, { width: 1904, height: 816 }),
   hero: img(hero, P),
   about: img(about, P),
   bridal: img(bridal, W),

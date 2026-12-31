@@ -1,6 +1,7 @@
 import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 
+import { images } from "@/config/images";
 import { nav } from "@/config/site";
 import { ui } from "@/config/translations";
 import { useI18n } from "@/lib/i18n";
@@ -52,12 +53,26 @@ export function Header() {
     <>
       <header
         className={cn(
-          "fixed inset-x-0 top-0 z-50 text-offwhite transition-[background-color,border-color] duration-500",
-          scrolled || open
-            ? "border-b border-champagne/20 bg-espresso/95 backdrop-blur-sm"
-            : "border-b border-offwhite/15 bg-espresso/35 backdrop-blur-sm",
+          "fixed inset-x-0 top-0 isolate z-50 border-b bg-espresso text-offwhite transition-[border-color,box-shadow] duration-500",
+          scrolled || open ? "border-champagne/30 shadow-lg shadow-espresso/30" : "border-champagne/20",
         )}
       >
+        {/* Softly blurred salon photograph behind the bar, darkened so the content stays readable */}
+        <div aria-hidden className="absolute inset-0 -z-10 overflow-hidden">
+          <img
+            src={images.headerBackdrop.src}
+            width={images.headerBackdrop.width}
+            height={images.headerBackdrop.height}
+            alt=""
+            className="size-full scale-110 object-cover object-[70%_35%] blur-[2px]"
+          />
+          <div
+            className={cn(
+              "absolute inset-0 bg-linear-to-b from-espresso/70 to-espresso/55 transition-opacity duration-500",
+              scrolled || open ? "opacity-100" : "opacity-85",
+            )}
+          />
+        </div>
         <div className="container-hana flex h-16 items-center justify-between gap-4 lg:h-20">
           <a href="#home" aria-label="HANA" className="shrink-0 text-offwhite">
             <Logo />

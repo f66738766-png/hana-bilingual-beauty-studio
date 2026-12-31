@@ -119,7 +119,7 @@ export function Contact() {
               </Row>
               <Row
                 icon={<Instagram aria-hidden className="size-5" strokeWidth={1.5} />}
-                label={t(ui.contact.instagram)}
+                label={t(ui.contact.instagram)} wide
               >
                 <a
                   href={contact.instagramUrl}

@@ -18,8 +18,7 @@ export function Footer() {
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-5">
             <Logo sub="Beauty Studio" />
-            <p className="script mt-7 text-2xl text-butter">{t(brand.tagline)}</p>
-            <p className="mt-3 text-sm text-offwhite/65">{t(brand.area)}</p>
+            <p className="mt-6 text-sm text-offwhite/65">{t(brand.area)}</p>
           </div>
           <nav aria-label={t(ui.footer.explore)} className="md:col-span-4">
             <h2 className="eyebrow text-champagne">{t(ui.footer.explore)}</h2>
